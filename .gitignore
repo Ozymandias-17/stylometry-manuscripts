@@ -1,0 +1,13 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+data/
+checkpoints/
+catboost_info/
+results/
+
+.vscode/
+.idea/
+*.log

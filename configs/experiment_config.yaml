@@ -1,0 +1,59 @@
+seed: 42
+cv:
+  n_splits: 5
+  stratify_by: "author"
+  group_by: "work_id"   # GroupKFold по произведениям для исключения утечки фрагментов
+
+data:
+  levchenko_zenodo_doi: "10.5281/zenodo.18260458"
+  levchenko_dir: "data/raw/levchenko_2026"
+  ru_classic_hf: "Imperius/ru-classic"
+  ru_classic_dir: "data/raw/ru_classic"
+  htr_scans_dir: "data/htr_scans"
+  min_words: 30
+  chunk_size_words: 150
+
+features:
+  char_ngram_range: [3, 5]
+  char_max_features: 50000
+  word_ngram_range: [1, 2]
+  word_max_features: 15000
+  pos_ngram_range: [1, 3]
+  delta_mfw: 500
+  rtd_alpha: 0.3333  # Параметр alpha для Rank-Turbulence Delta
+
+neural:
+  # Доступные пресеты (можно передать через --backbone):
+  #   "embeddinggemma-2" -> google/embeddinggemma-2 (270M text-only; парметры обучения batch_size=32, lr=4.0e-4, epochs=8)
+  #   "gemma-4"          -> google/gemma-4-12B (text-only; парметры обучения batch_size=8, lr=5.0e-5, epochs=5)
+  #   "mmbert"           -> jhu-clsp/mmBERT-base (307M ModernBERT; парметры обучения batch_size=32, lr=4.0e-4, epochs=8)
+  #   "ruroberta"        -> ai-forever/ruRoberta-large (355M Russian; парметры обучения batch_size=32, lr=4.0e-4, epochs=8)
+  backbone: "embeddinggemma-2"
+  use_lora: true
+  lora_r: 32
+  lora_alpha: 64
+  lora_dropout: 0.1
+  max_length: 384
+  batch_size: 32
+  learning_rate: 4.0e-4
+  epochs: 8
+  supcon_temperature: 0.07
+  lambda_supcon: 0.5
+  lambda_dating: 0.25  # Вес HuberLoss для совместной задачи датировки
+
+stacking:
+  svm_c: 1.5
+  catboost_iterations: 600
+  catboost_depth: 6
+  catboost_lr: 0.05
+  meta_c: 1.0
+  calibrate_probabilities: true
+
+htr_robustness:
+  cer_levels: [0.0, 0.05, 0.10, 0.15, 0.20]
+  noise_augment_train_cer: [0.0, 0.08, 0.15]
+  include_prereform_orthography: true
+
+output:
+  results_dir: "results"
+  models_dir: "checkpoints"
