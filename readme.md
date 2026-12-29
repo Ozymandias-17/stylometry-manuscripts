@@ -87,6 +87,7 @@ pip install poetree
 
 ## Подготовка данных
 
+Перед запуском из корня репозитория задайте `PYTHONPATH`, чтобы корректно работали импорты `from src...`:
 
 * **Windows (PowerShell):**
 
