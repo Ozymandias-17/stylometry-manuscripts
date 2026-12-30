@@ -1,7 +1,4 @@
-"""Обучение и честная 5-fold OOF-оценка гибридного пайплайна, абляций и HTR-робастности."""
-
-#$env:PYTHONPATH = "."
-#python scripts/run_proposed.py --config configs/experiment_config.yaml --use-neural --backbone gemma-4-e2b --clean-only
+"""Обучение и 5-fold OOF-оценка гибридного пайплайна, абляций и HTR-робастности."""
 
 from __future__ import annotations
 
